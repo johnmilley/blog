@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block heading %}Archive{% endblock %}
+{% block description %}Every post on {{ site.title }}, by year and by subject.{% endblock %}
+{% block main %}
+<h1>Archive</h1>
+{% if tags %}
+<p>{% for t in tags %}<a href="{{ t.path }}">{{ t.name }}</a> <small>{{ t.posts | length }}</small>{% if not loop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+{{ m.by_year(posts) }}
+{% endblock %}

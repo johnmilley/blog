@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block heading %}{{ site.title }}{% endblock %}{% if path != "/" %} | {{ site.title }}{% endif %}</title>
+<meta name="description" content="{% block description %}{{ site.description }}{% endblock %}">
+{% if preview %}
+<meta name="robots" content="noindex">
+{% endif %}
+{% block robots %}
+<link rel="canonical" href="{{ url }}{{ path }}">
+{% endblock %}
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:title" content="{{ self.heading() }}">
+<meta property="og:description" content="{{ self.description() }}">
+<meta property="og:url" content="{{ url }}{{ path }}">
+<meta property="og:image" content="{{ url }}{{ picture or '/cards/site.png' }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{% block meta %}
+<meta property="og:type" content="website">
+{% endblock %}
+{% if data %}
+<script type="application/ld+json">{{ data | tojson }}</script>
+{% endif %}
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="/feed.xml">
+<link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/static/serif.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header>
+<{{ 'h1' if path == '/' else 'p' }} class="site"><a href="/">{{ site.title }}</a></{{ 'h1' if path == '/' else 'p' }}>
+<nav>
+<a href="/archive/">archive</a>
+{% for p in pages %}
+<a href="{{ p.path }}">{{ p.title | lower }}</a>
+{% endfor %}
+<a href="/search/">search</a>
+<a href="/feed.xml">rss</a>
+</nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer>
+<a href="https://thescoff.com">the scoff</a> · {{ site.author }}
+</footer>
+</body>
+</html>

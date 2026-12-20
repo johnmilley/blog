@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block heading %}Search{% endblock %}
+{% block robots %}
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block main %}
+<h1>Search</h1>
+<form role="search"><input type="search" name="q" aria-label="Search posts" autocomplete="off" autofocus></form>
+<p id="status" class="meta" role="status"></p>
+<ul id="results" class="list"></ul>
+<noscript><p>Search needs JavaScript. The <a href="/archive/">archive</a> lists everything.</p></noscript>
+<script src="/static/search.js"></script>
+{% endblock %}

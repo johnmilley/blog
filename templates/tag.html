@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% import 'macros.html' as m %}
+{% block heading %}Posts about {{ tag.name }}{% endblock %}
+{% block description %}Every post about {{ tag.name }} on {{ site.title }}.{% endblock %}
+{% block main %}
+<h1>Posts about {{ tag.name }}</h1>
+{{ m.by_year(tag.posts) }}
+{% endblock %}

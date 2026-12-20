@@ -1,0 +1,18 @@
+{% macro listing(posts) %}
+<ul class="list">
+{% for p in posts %}
+<li><time datetime="{{ p.date }}">{{ p.date.strftime('%b') }} {{ p.date.day }}</time> <a href="{{ p.path }}">{{ p.title }}</a>{% if p.note %} <small>note</small>{% endif %}</li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro by_year(posts) %}
+{% for year in posts | groupby('date.year') | reverse %}
+<h2>{{ year.grouper }}</h2>
+{{ listing(year.list) }}
+{% endfor %}
+{% endmacro %}
+
+{% macro tagged(post) %}
+{% for t in post.tags %}<a href="{{ t.path }}" rel="tag">{{ t.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}
+{% endmacro %}

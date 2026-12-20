@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block main %}
+{% for p in posts[:site.front_page] %}
+{% if p.note %}
+<article class="note">
+<h2><a href="{{ p.path }}">{{ p.title }}</a></h2>
+{{ p | scoped }}
+<p class="meta"><time datetime="{{ p.date }}">{{ p.date | day }}</time></p>
+</article>
+{% else %}
+<article>
+<h2><a href="{{ p.path }}">{{ p.title }}</a></h2>
+<p>{{ p.description }}</p>
+<p class="meta"><time datetime="{{ p.date }}">{{ p.date | day }}</time> · {{ p.minutes }} min</p>
+</article>
+{% endif %}
+{% else %}
+<p>Nothing here yet.</p>
+{% endfor %}
+{% if posts | length > site.front_page %}
+<p><a href="/archive/">Older posts</a></p>
+{% endif %}
+{% endblock %}

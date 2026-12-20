@@ -1,0 +1,9 @@
+title: the scoff blog
+author: John Milley
+url: https://blog.thescoff.com
+description: Essays and short notes on software, AI, teaching, parenting, politics, religion, love, and literature.
+language: en-CA
+# entries on the front page; everything else is in the archive
+front_page: 20
+# a post shorter than this is a note unless it sets `type:` itself
+note_words: 400
